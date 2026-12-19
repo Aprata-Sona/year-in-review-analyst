@@ -1,0 +1,6 @@
+{
+  "name": "Year-in-Review Analyst",
+  "description": "Bring your messy year. Get honest patterns with proof, talk it through, push back, plan next year, and share a story that skips anything private.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

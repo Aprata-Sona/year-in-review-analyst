@@ -1,0 +1,616 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --ac { syntax: '<color>'; inherits: true; initial-value: #1f7a4d; }
+@property --acs { syntax: '<color>'; inherits: true; initial-value: #d9f2e3; }
+@property --hl { syntax: '<color>'; inherits: true; initial-value: #f7c6dc; }
+@property --tint { syntax: '<color>'; inherits: true; initial-value: #f0fbf2; }
+@property --sb1 { syntax: '<color>'; inherits: true; initial-value: #ffb3d1; }
+@property --sb2 { syntax: '<color>'; inherits: true; initial-value: #a8e6a1; }
+@property --sb3 { syntax: '<color>'; inherits: true; initial-value: #fff1a8; }
+@property --t1 { syntax: '<color>'; inherits: true; initial-value: #ff8fb8; }
+@property --t2 { syntax: '<color>'; inherits: true; initial-value: #5fbf78; }
+@property --t3 { syntax: '<color>'; inherits: true; initial-value: #f0c93a; }
+
+:root {
+  --bg: #eef1f4;
+  --sf: #ffffff;
+  --ink: #14202b;
+  --mut: #52606d;
+  --bd: #cfd6de;
+  --ok: #1b6e45;
+  --bad: #a63a2b;
+  --warn: #a05b09;
+  --ac: #1f7a4d;
+  --acs: #d9f2e3;
+  --hl: #f7c6dc;
+  --tint: #f0fbf2;
+  --sb1: #ffb3d1;
+  --sb2: #a8e6a1;
+  --sb3: #fff1a8;
+  --t1: #ff8fb8;
+  --t2: #5fbf78;
+  --t3: #f0c93a;
+  transition:
+    --ac 1.6s ease,
+    --acs 1.6s ease,
+    --hl 1.6s ease,
+    --tint 1.6s ease,
+    --sb1 1.6s ease,
+    --sb2 1.6s ease,
+    --sb3 1.6s ease,
+    --t1 1.6s ease,
+    --t2 1.6s ease,
+    --t3 1.6s ease;
+}
+
+html.dark {
+  --bg: #0f151c;
+  --sf: #17202a;
+  --ink: #e8edf2;
+  --mut: #99a7b6;
+  --bd: #2a3644;
+  --ok: #58c28d;
+  --bad: #f08a7a;
+  --warn: #eab355;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ambient blurred blobs behind WebGL canvas */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+.ambient-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tint);
+  opacity: 0.72;
+  transition: background 1.2s ease;
+}
+
+.ambient-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(78px);
+  opacity: 0.42;
+  animation: blob-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-blob-1 {
+  width: 46vmax;
+  height: 46vmax;
+  background: var(--sb1);
+  left: -12vmax;
+  top: -14vmax;
+}
+
+.ambient-blob-2 {
+  width: 38vmax;
+  height: 38vmax;
+  background: var(--sb2);
+  right: -10vmax;
+  top: 20vh;
+  animation-delay: -6s;
+  opacity: 0.3;
+}
+
+.ambient-blob-3 {
+  width: 42vmax;
+  height: 42vmax;
+  background: var(--sb3);
+  left: 20vw;
+  bottom: -22vmax;
+  animation-delay: -11s;
+  opacity: 0.28;
+}
+
+@keyframes blob-drift {
+  to {
+    transform: translate3d(8vmax, 6vmax, 0) scale(1.12);
+  }
+}
+
+/* Hero display title subtle gradient sheen */
+.hero-title {
+  background: linear-gradient(100deg, var(--ink) 28%, var(--ac) 62%, var(--t2));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: title-sheen 9s ease-in-out infinite alternate;
+}
+
+@keyframes title-sheen {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* 3D Rotating Month Ring */
+.month-scene {
+  width: 248px;
+  height: 176px;
+  perspective: 820px;
+  transition: transform 0.28s ease-out;
+}
+
+.month-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: ring-spin 26s linear infinite;
+  transform: rotateX(-13deg);
+}
+
+.month-tile {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 76px;
+  margin: -38px 0 0 -29px;
+  display: grid;
+  place-items: center;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #ffffff;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  animation: tile-bob 3.2s ease-in-out infinite alternate;
+}
+
+.month-tile:nth-child(even) {
+  animation-delay: -1.6s;
+}
+
+.month-tile-0 {
+  background: linear-gradient(150deg, var(--t1), color-mix(in srgb, var(--t1) 52%, #000));
+}
+.month-tile-1 {
+  background: linear-gradient(150deg, var(--t2), color-mix(in srgb, var(--t2) 52%, #000));
+}
+.month-tile-2 {
+  background: linear-gradient(150deg, var(--t3), color-mix(in srgb, var(--t3) 52%, #000));
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotateX(-13deg) rotateY(360deg);
+  }
+}
+
+@keyframes tile-bob {
+  to {
+    filter: brightness(1.16);
+  }
+}
+
+/* Single-elevation surface card with subtle translucent feel (no heavy backdrop-blur over WebGL) */
+.surface-card {
+  position: relative;
+  background: color-mix(in srgb, var(--sf) 91%, transparent);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.35);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.surface-card-revised {
+  border-color: color-mix(in srgb, var(--ac) 55%, var(--bd));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 20%, transparent), 0 12px 28px -18px rgba(15, 23, 42, 0.35);
+}
+
+.section-enter {
+  animation: section-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes section-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle diagonal hatch for private entries */
+.entry-private {
+  opacity: 0.78;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 10px,
+    color-mix(in srgb, var(--acs) 62%, transparent) 10px 11px
+  );
+}
+
+/* Energy bar growth */
+.bar-fill {
+  transform-origin: bottom;
+  animation: bar-grow 0.65s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  background: linear-gradient(180deg, var(--t1), var(--ac));
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Shake error feedback on sign-in */
+.shake-error {
+  animation: shake-x 0.38s ease;
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+/* Login form subtle flip on tab switch */
+.form-flip {
+  animation: form-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes form-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kiroku helper mascot */
+.kiroku-mascot {
+  position: fixed;
+  left: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  width: 90px;
+}
+
+.kiroku-mascot svg {
+  width: 100%;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.28));
+  animation: kiroku-bob 3s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@keyframes kiroku-bob {
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+
+.kiroku-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kiroku-blink 4.5s infinite;
+}
+
+@keyframes kiroku-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+.kiroku-bubble {
+  position: absolute;
+  left: 80px;
+  bottom: 76px;
+  width: min(214px, 58vw);
+  padding: 9px 12px;
+  background: #ffffff;
+  color: #2a2140;
+  border: 2px solid #2a2140;
+  border-radius: 16px 16px 16px 2px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  box-shadow: 3px 3px 0 #2a2140;
+  animation: bubble-pop 0.28s cubic-bezier(0.3, 1.6, 0.5, 1);
+  pointer-events: none;
+}
+
+@keyframes bubble-pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* ===== Anime Style: Shōjo ===== */
+[data-anime='shojo'] body {
+  font-family: 'Zen Maru Gothic', 'IBM Plex Sans', sans-serif;
+}
+
+[data-anime='shojo'] h1,
+[data-anime='shojo'] h2,
+[data-anime='shojo'] h3 {
+  font-family: 'Mochiy Pop One', 'Bricolage Grotesque', sans-serif;
+  font-weight: 400;
+}
+
+[data-anime='shojo'] .surface-card {
+  border: 2px solid color-mix(in srgb, var(--ac) 35%, #ffffff);
+  border-radius: 26px;
+  box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--ac) 48%, transparent),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.55);
+}
+
+[data-anime='shojo'] .surface-card::before {
+  content: '✦';
+  position: absolute;
+  right: 16px;
+  top: 10px;
+  color: var(--ac);
+  font-size: 1.05rem;
+  pointer-events: none;
+  animation: shojo-twinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes shojo-twinkle {
+  50% {
+    transform: scale(1.5) rotate(25deg);
+    opacity: 0.4;
+  }
+}
+
+[data-anime='shojo'] .ambient-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(2px 2px at 20% 30%, #ffffff, transparent),
+    radial-gradient(3px 3px at 70% 20%, #ffffff, transparent),
+    radial-gradient(2px 2px at 40% 70%, #ffffff, transparent),
+    radial-gradient(3px 3px at 85% 60%, #ffffff, transparent),
+    radial-gradient(2px 2px at 10% 85%, #ffffff, transparent),
+    radial-gradient(3px 3px at 55% 45%, #ffffff, transparent);
+  animation: shojo-stars 3s ease-in-out infinite alternate;
+}
+
+@keyframes shojo-stars {
+  to { opacity: 0.25; }
+}
+
+[data-anime='shojo'] button.rounded-lg,
+[data-anime='shojo'] button.rounded-md {
+  border-radius: 9999px;
+}
+
+/* ===== Anime Style: Shōnen ===== */
+[data-anime='shonen'] body {
+  font-family: 'Rajdhani', 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+}
+
+[data-anime='shonen'] h1,
+[data-anime='shonen'] h2,
+[data-anime='shonen'] h3 {
+  font-family: 'Dela Gothic One', 'Bricolage Grotesque', sans-serif;
+  font-weight: 400;
+}
+
+[data-anime='shonen'] .hero-title {
+  background: none;
+  -webkit-text-fill-color: var(--ink);
+  color: var(--ink);
+  text-shadow: 4px 4px 0 var(--ac);
+  animation: none;
+  transform: skewX(-5deg);
+  transform-origin: left;
+}
+
+[data-anime='shonen'] .surface-card {
+  background: var(--sf);
+  border: 3px solid #111111;
+  border-radius: 6px;
+  box-shadow: 7px 7px 0 #111111;
+}
+
+[data-anime='shonen'] .surface-card:hover {
+  box-shadow: 10px 10px 0 #111111;
+}
+
+[data-anime='shonen'] .surface-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(#111111 1.2px, transparent 1.6px);
+  background-size: 9px 9px;
+  opacity: 0.07;
+  -webkit-mask-image: linear-gradient(135deg, #000, transparent 58%);
+  mask-image: linear-gradient(135deg, #000, transparent 58%);
+}
+
+[data-anime='shonen'] .ambient-blob {
+  opacity: 0.22;
+}
+
+[data-anime='shonen'] .ambient-bg::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 230vmax;
+  height: 230vmax;
+  margin: -115vmax 0 0 -115vmax;
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0 3deg,
+    rgba(0, 0, 0, 0.1) 3deg 3.6deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 18%, #000 55%);
+  mask-image: radial-gradient(circle, transparent 18%, #000 55%);
+  animation: shonen-speed 90s linear infinite;
+}
+
+@keyframes shonen-speed {
+  to { transform: rotate(360deg); }
+}
+
+[data-anime='shonen'] button.rounded-lg {
+  border-width: 2px;
+  border-color: #111111;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #111111;
+}
+
+/* ===== Anime Style: Neo-Tokyo ===== */
+[data-anime='neon'] body {
+  font-family: 'Rajdhani', 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+}
+
+[data-anime='neon'] h1,
+[data-anime='neon'] h2,
+[data-anime='neon'] h3 {
+  font-family: 'Orbitron', 'Bricolage Grotesque', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+[data-anime='neon'] .hero-title {
+  background: none;
+  -webkit-text-fill-color: #eaf6ff;
+  color: #eaf6ff;
+  text-shadow: 2px 0 #ff2e97, -2px 0 #00f0ff, 0 0 18px var(--ac);
+  animation: neon-glitch 3.8s infinite;
+}
+
+@keyframes neon-glitch {
+  0%, 92%, 100% { transform: none; }
+  94% { transform: translate(-3px, 1px) skewX(5deg); }
+  96% { transform: translate(3px, -1px) skewX(-5deg); }
+}
+
+[data-anime='neon'] .surface-card {
+  border: 1px solid var(--ac);
+  border-radius: 6px;
+  box-shadow: 0 0 22px -6px var(--ac);
+}
+
+[data-anime='neon'] .surface-card:hover {
+  box-shadow: 0 0 34px -4px var(--ac);
+}
+
+[data-anime='neon'] .ambient-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(transparent 55%, color-mix(in srgb, var(--ac) 26%, transparent)),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 59px,
+      color-mix(in srgb, var(--ac) 26%, transparent) 59px 60px
+    );
+  animation: neon-scan 8s linear infinite;
+}
+
+@keyframes neon-scan {
+  to { background-position: 0 300px, 0 0, 0 0; }
+}
+
+/* Print layout: clean story-only output */
+@media print {
+  .no-print,
+  .ambient-bg,
+  .month-scene,
+  .kiroku-mascot {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-story-root {
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-story-root h2,
+  .print-story-root h3,
+  .print-story-root p {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
